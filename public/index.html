@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Directed Graph Hierarchy Builder</title>
+    <meta name="description" content="A tool to build directed graph hierarchies from string representations.">
+    
+    <!-- Google Fonts: Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
+    
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="background-blobs">
+        <div class="blob blob-1"></div>
+        <div class="blob blob-2"></div>
+    </div>
+
+    <main class="glass-container">
+        <header>
+            <h1>Hierarchy Builder</h1>
+            <p>Input your graph edges to generate a structured hierarchy.</p>
+        </header>
+
+        <section class="input-section">
+            <div class="input-header">
+                <label for="graph-input">JSON Edge Data</label>
+            </div>
+            <textarea id="graph-input" placeholder='{
+  "data": ["A->B", "A->C", "B->D"]
+}'></textarea>
+            
+            <button id="submit-btn" class="primary-btn">
+                <span>Process Graph</span>
+                <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+            </button>
+            <div id="error-message" class="error-toast hidden"></div>
+        </section>
+
+        <section class="output-section hidden" id="output-container">
+            <div class="output-header">
+                <h2>Result Output</h2>
+                <button id="copy-btn" class="secondary-btn">Copy JSON</button>
+            </div>
+            <div class="code-wrapper">
+                <pre><code id="json-output"></code></pre>
+            </div>
+        </section>
+    </main>
+
+    <script src="script.js"></script>
+</body>
+</html>
